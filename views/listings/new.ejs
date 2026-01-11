@@ -1,0 +1,49 @@
+<% layout("/layouts/boilerplate.ejs") -%>
+    <div class="row">
+        <div class="col-8 offset-2">
+            <h2>Create a New Listing</h2>
+    <form action="/listings/new" method="post" class="needs-validation" enctype="multipart/form-data" novalidate>
+        <div class="md-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" name="listing[title]" placeholder="Enter Title" class="form-control" required/>
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please provide a valid title.</div>
+        </div>
+        <div class="md-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea type="text" name="listing[description]" placeholder="Enter description" class="form-control" required></textarea>
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please provide a valid description.</div>
+        </div>
+        <div class="md-3">
+            <label for="image" class="form-label">Image</label>
+            <input type="file" name="listing[image]" placeholder="Enter Image URL/LINK" class="form-control" required/>
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please provide a valid Image URL/LINK.</div>
+        </div>
+        <div class="row">
+            <div class="md-3 col-4">
+            <label for="price" class="form-label">Price</label>
+            <input type="text" name="listing[price]" placeholder="Enter Price" type="number" class="form-control" required/>
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please provide a valid price.</div>
+        </div>
+            <div class="md-3 col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input type="text" name="listing[country]" placeholder="Enter Country" class="form-control" required/>
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please provide a valid country.</div>
+        </div>
+        </div>
+        
+        <div class="md-3">
+            <label for="location" class="form-label">Location</label>
+            <input type="text" name="listing[location]" placeholder="Enter location" class="form-control" required/>
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please provide a valid location.</div>
+        </div>
+        <br><br>
+        <button class="btn btn-dark edit-btn">Add</button>
+    </form>
+    </div>
+</div>

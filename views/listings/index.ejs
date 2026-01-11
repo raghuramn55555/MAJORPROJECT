@@ -1,0 +1,219 @@
+<% layout("layouts/boilerplate") -%>
+
+<!-- =========================
+     STYLES FOR FILTER BAR
+     ========================== -->
+<style>
+  /* Wrapper: filters strip + arrow */
+  .filters-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;              /* keep in one row */
+  }
+
+  /* Scrollable filter container (filters + toggle scroll together) */
+  #filters {
+    display: flex;
+    overflow-x: auto;               /* horizontal scroll */
+    white-space: nowrap;
+    gap: 10px;
+    padding: 10px;
+    scrollbar-width: none;          /* Firefox hide */
+    flex: 1 1 auto;                 /* take remaining width */
+    min-width: 0;                   /* allow shrinking so arrow stays visible */
+  }
+
+  /* Hide scrollbar for Chrome / Edge / Safari */
+  #filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Base filter card */
+  .filter {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 10px 15px;
+    cursor: pointer;
+    display: inline-flex;           /* icon + text in a row */
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    flex-shrink: 0;                 /* do not shrink cards */
+    font-size: 0.95rem;
+  }
+
+  .filter:hover {
+    background-color: #e2e6ea;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+  }
+
+  /* Toggle card: last card in the strip */
+  .filter-toggle {
+    cursor: default;                /* behaves like a setting, not a link */
+    justify-content: space-between; /* text left, switch right */
+    min-width: 260px;               /* enough room for label + switch */
+  }
+
+  .filter-toggle-text {
+    font-size: 0.9rem;
+    line-height: 1.2;
+    /* allow wrapping so full text is visible */
+  }
+
+  .filter-toggle .form-check {
+    margin-bottom: 0;
+  }
+
+  .filter-toggle .form-check-input {
+    cursor: pointer;
+  }
+
+  /* Right scroll arrow */
+  #filters-next {
+    flex-shrink: 0;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #dee2e6;
+    background-color: #ffffff;
+  }
+
+  /* Remove underline from listing cards */
+  .listing-link {
+    text-decoration: none;
+    color: inherit;
+  }
+</style>
+
+<!-- =========================
+     FILTER SECTION
+     ========================== -->
+<div class="filters-wrapper mb-4 mt-3">
+
+  <!-- Scrollable Filters + Toggle -->
+  <div id="filters">
+
+    <!-- Housing Types -->
+    <div class="filter"><i class="fa-solid fa-bed"></i><b>Rooms</b></div>
+    <div class="filter"><i class="fa-solid fa-building"></i><b>Apartments</b></div>
+    <div class="filter"><i class="fa-solid fa-house-chimney"></i><b>Villas</b></div>
+    <div class="filter"><i class="fa-solid fa-user-group"></i><b>Hostels</b></div>
+    <div class="filter"><i class="fa-solid fa-house-user"></i><b>Guest Houses</b></div>
+
+    <!-- Education Based -->
+    <div class="filter"><i class="fa-solid fa-graduation-cap"></i><b>Near Colleges</b></div>
+    <div class="filter"><i class="fa-solid fa-school"></i><b>Near Schools</b></div>
+    <div class="filter"><i class="fa-solid fa-book-open"></i><b>Study Rooms</b></div>
+
+    <!-- Location Based -->
+    <div class="filter"><i class="fa-solid fa-city"></i><b>Cities</b></div>
+    <div class="filter"><i class="fa-solid fa-umbrella-beach"></i><b>Beach</b></div>
+    <div class="filter"><i class="fa-solid fa-mountain"></i><b>Mountains</b></div>
+    <div class="filter"><i class="fa-solid fa-tree"></i><b>Countryside</b></div>
+
+    <!-- Lifestyle -->
+    <div class="filter"><i class="fa-solid fa-fire"></i><b>Trending</b></div>
+    <div class="filter"><i class="fa-solid fa-gem"></i><b>Luxury</b></div>
+    <div class="filter"><i class="fa-solid fa-wallet"></i><b>Budget-Friendly</b></div>
+    <div class="filter"><i class="fa-solid fa-paw"></i><b>Pet-Friendly</b></div>
+    <div class="filter"><i class="fa-solid fa-people-roof"></i><b>Family Homes</b></div>
+
+    <!-- ✅ Toggle as last card INSIDE #filters -->
+    <div class="filter filter-toggle">
+      <span class="filter-toggle-text">Total Price After Tax</span>
+      <div class="form-check form-switch mb-0">
+        <input class="form-check-input" type="checkbox" id="priceToggle">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Right scroll arrow -->
+  <button id="filters-next" type="button">
+    <i class="fa-solid fa-angle-right"></i>
+  </button>
+</div>
+
+<!-- =========================
+     LISTINGS GRID
+     ========================== -->
+<div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-3">
+
+  <% for (let list of resu) { %>
+    <a href="/show/<%= list._id %>" class="listing-link">
+      <div class="card col">
+
+        <!-- Listing image -->
+        <img
+          src="<%= list.image.url %>"
+          class="card-img-top"
+          alt="listings"
+          style="height: 20rem;"
+          loading="lazy"
+        />
+
+        <div class="card-img-overlay"></div>
+
+        <div class="card-body">
+          <p
+            class="card-text"
+            data-base-price="<%= list.price %>"
+          >
+            <b><%= list.title %><br></b>
+            &#8377;
+            <span class="price-value">
+              <%= list.price.toLocaleString("en-IN") %>
+            </span>
+            /night
+            <i class="tax-info"> +18% GST</i>
+          </p>
+        </div>
+      </div>
+    </a>
+  <% } %>
+
+</div>
+
+<!-- =========================
+     SCRIPTS: TOGGLE + SCROLL
+     ========================== -->
+<script>
+  document.getElementById('priceToggle').addEventListener('change', function () {
+    const isChecked = this.checked;
+    const priceBlocks = document.querySelectorAll('.card-text');
+
+    priceBlocks.forEach(block => {
+      const basePrice = parseInt(block.dataset.basePrice, 10);
+      if (isNaN(basePrice)) return;
+
+      const priceSpan = block.querySelector('.price-value');
+      const taxInfo  = block.querySelector('.tax-info');
+      if (!priceSpan) return;
+
+      if (isChecked) {
+        const totalPrice = Math.round(basePrice * 1.18);
+        priceSpan.textContent = totalPrice.toLocaleString("en-IN");
+        if (taxInfo) taxInfo.style.display = 'none';
+      } else {
+        priceSpan.textContent = basePrice.toLocaleString("en-IN");
+        if (taxInfo) taxInfo.style.display = 'inline';
+      }
+    });
+  });
+
+  const filters = document.getElementById('filters');
+  const nextBtn = document.getElementById('filters-next');
+
+  if (filters && nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const scrollAmount = 200;
+      filters.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    });
+  }
+</script>

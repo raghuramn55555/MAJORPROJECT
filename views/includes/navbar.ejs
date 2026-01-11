@@ -1,0 +1,110 @@
+<style>
+  /* ===== Search button styling ===== */
+  #search-btn {
+    padding: 4px 12px;
+    font-size: 1rem;
+    line-height: 1.2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #fe424d;
+    color: white;
+    border-radius: 25px;
+    border: none;
+    transition: opacity 0.2s;
+  }
+
+  #search-btn:hover {
+    opacity: 0.9;
+    color: white;
+  }
+
+  /* ===== Search input styling ===== */
+  #search-inp {
+    font-size: 1rem;
+    padding: 0.5rem 3rem 0.5rem 5rem; /* top/right/bottom/left */
+    border-radius: 25px;
+    border: 1px solid #ccc;
+  }
+
+  /* ===== Navbar flex layout on md+ ===== */
+  @media (min-width: 768px) {
+    .navbar-collapse {
+      display: flex !important;      /* children become flex items */
+      align-items: center;           /* vertical centering */
+    }
+
+    /* Left and right take width of their content only */
+    .navbar-left,
+    .navbar-right {
+      flex: 0 0 auto;
+    }
+
+    /* Center column grows to fill space between left & right */
+    .navbar-center {
+      flex: 1 1 auto;                /* use remaining space */
+      display: flex;
+      justify-content: center;       /* center the form horizontally */
+    }
+  }
+</style>
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+
+    <!-- Brand -->
+    <a class="navbar-brand" href="/listings">
+      <i class="fa-solid fa-compass" style="color: #fe424d;"></i>
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNavAltMarkup"
+            aria-controls="navbarNavAltMarkup"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Flex row: left / center / right -->
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+      <!-- LEFT: normal nav links -->
+      <div class="navbar-nav navbar-left">
+        <a class="nav-link" href="/listings">Explore</a>
+      </div>
+
+      <!-- CENTER: this column expands and centers the search form -->
+      <div class="navbar-center">
+        <form class="d-flex" role="search" action="" method="GET" style="max-width: 400px; width: 100%;">
+          <input
+            class="form-control me-2"
+            type="search"
+            name="q"
+            placeholder="Search destinations"
+            aria-label="Search"
+            id="search-inp"
+          />
+          <button class="btn" type="submit" id="search-btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Search</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- RIGHT: auth / actions -->
+      <div class="navbar-nav ms-auto navbar-right">
+        <a class="nav-link" href="/listings/new">Add New Listing</a>
+
+        <% if (!CurrUser) { %>
+          <a class="nav-link" href="/signup"><b>SignUp</b></a>
+          <a class="nav-link" href="/login"><b>Login</b></a>
+        <% } else { %>
+          <a class="nav-link" href="/logout">Logout</a>
+        <% } %>
+      </div>
+
+    </div>
+  </div>
+</nav>

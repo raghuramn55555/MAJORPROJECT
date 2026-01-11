@@ -1,0 +1,262 @@
+<script>
+    mapBoxToken ='<%= process.env.MAP_BOX_KEY %>';
+    const listing = <%- JSON.stringify(list) %> ;
+</script>
+<% layout('/layouts/boilerplate') -%>
+
+<div class="row mt-3">
+
+  <!-- Left column: listing details + edit/delete -->
+  <div class="col-md-6 offset-md-3">
+    <h2><%= list.title %></h2>
+
+    <!-- Listing card -->
+    <div class="card">
+      <img src="<%= list.image.url %>" class="card-img-top show-img" alt="list_image">
+      <div class="card-body">
+        <p class="card-text">
+        <p>
+          <i>
+            Owned by
+            <b><%= list.owner.username %></b>
+          </i>
+        </p>
+
+        <!-- Basic details -->
+        <%= list.description %> <br>
+        &#8377; <%= list.price.toLocaleString("en-IN") %> <br>
+        <%= list.location %> <br>
+        <%= list.country %> <br>
+        </p>
+      </div>
+    </div>
+
+    <!-- Edit / Delete buttons for the listing -->
+    <div class="btns mt-2">
+      <a
+        href="/listings/<%= list._id %>/edit"
+        class="btn btn-dark edit-btn"
+        style="min-width: 120px;"
+      >
+        Edit
+      </a>
+
+      <form
+        action="/listings/<%= list._id %>/delete?_method=DELETE"
+        method="post"
+        style="display:inline;"
+      >
+        <button class="btn btn-dark" style="min-width: 90px;">
+          Delete
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Right column: review form + reviews list -->
+  <div class="col-md-6 offset-md-3">
+    <hr>
+    <h4>Leave a Review</h4>
+
+    <!-- Show review form only if user is logged in -->
+    <% if (CurrUser) { %>
+      <form
+        action="/listings/<%= list._id %>/reviews"
+        method="post"
+        class="needs-validation"
+        novalidate
+      >
+        <!-- Rating input -->
+        <div class="mb-3 mt-3">
+          <label for="rating" class="form-label">Rating</label>
+          <fieldset class="starability-heartbeat">
+          <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating." />
+          <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+          <label for="first-rate1" title="Terrible">1 star</label>
+          <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+          <label for="first-rate2" title="Not good">2 stars</label>
+          <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+          <label for="first-rate3" title="Average">3 stars</label>
+          <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+          <label for="first-rate4" title="Very good">4 stars</label>
+          <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+          <label for="first-rate5" title="Amazing">5 stars</label>
+        </fieldset>
+          <!-- <input
+            name="review[rating]"
+            type="range"
+            min="1"
+            max="5"
+            class="form-control"
+          /> -->
+        </div>
+
+        <!-- Comment textarea -->
+        <div class="mb-3 mt-2">
+          <label for="comment" class="form-label">Comments</label>
+          <textarea
+            name="review[comment]"
+            id="comment"
+            class="form-control"
+            required
+          ></textarea>
+          <div class="invalid-feedback">
+            Please fill the Comments Section.
+          </div>
+        </div>
+
+        <!-- Submit button -->
+        <div class="mb-3 mt-3">
+          <button class="btn btn-outline-dark">
+            Submit
+          </button>
+        </div>
+      </form>
+
+    <% } else { %>
+      <!-- If not logged in, show login prompt instead of form -->
+      <p class="text-muted">
+        Please
+        <a href="/login" style="text-decoration: none;">login</a>
+        to leave a review.
+      </p>
+    <% } %>
+
+    <!-- Guest Reviews - visible to everyone -->
+    <% if (list.review && list.review.length > 0) { %>
+      <hr>
+
+      <div class="mb-3">
+        <!-- Reviews section title -->
+        <h3
+          style="
+            margin-top: 1.5rem;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #111827;
+          "
+        >
+          Guest Reviews
+        </h3>
+
+        <!-- Reviews container -->
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+          "
+        >
+
+          <!-- Loop through each review -->
+          <% for (let rev of list.review) { %>
+
+            <!-- Single review card -->
+            <div
+              style="
+                background: #ffffff;
+                border-radius: 12px;
+                padding: 1rem 1.2rem;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+                position: relative;
+              "
+            >
+
+              <!-- Delete button: only visible to the review's author -->
+              <% if (CurrUser && rev.author && String(CurrUser._id) === String(rev.author._id)) { %>
+                <form
+                  action="/listings/<%= list._id %>/reviews/<%= rev._id %>?_method=DELETE"
+                  method="POST"
+                  style="position:absolute; top:60px; right:10px;"
+                >
+                  <button
+                    type="submit"
+                    title="Delete review"
+                    style="
+                      border:none;
+                      background:transparent;
+                      color:#dc2626;
+                      font-size:14px;
+                      cursor:pointer;
+                    "
+                  >
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </form>
+              <% } %>
+
+              <!-- Rating and date line -->
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 0.5rem;
+                "
+              >
+                <!-- Rating badge -->
+                <span
+                  style="
+                    background: #ffedd5;
+                    color: #c2410c;
+                    padding: 4px 12px;
+                    border-radius: 20px;
+                    font-size: 0.9rem;
+                    font-weight: 600;
+                  "
+                >
+                  ⭐ <%= rev.rating %>/5
+                </span>
+
+                <!-- Review created date -->
+                <span
+                  style="
+                    font-size: 0.8rem;
+                    color: #6b7280;
+                  "
+                >
+                  <%= new Date(rev.createdAt).toDateString() %>
+                </span>
+              </div>
+
+              <!-- Comment text -->
+              <p
+                style="
+                  font-size: 1rem;
+                  color: #374151;
+                  line-height: 1.6;
+                  margin: 0;
+                "
+              >
+                “<%= rev.comment %>”
+                <br>
+              </p>
+
+              <!-- Author username line: e.g. @nrr55 -->
+              <p
+                style="
+                  font-size: 0.85rem;
+                  color: #6b7280;
+                  margin-bottom: 0.25rem;
+                "
+              >
+                <% if (rev.author && rev.author.username) { %>
+                  @<%= rev.author.username %>
+                <% } else { %>
+                  @anonymous
+                <% } %>
+              </p>
+
+            </div>
+          <% } %>
+
+        </div>
+      </div>
+    <% } %>
+    <h3>Where You'll be :</h3>
+  </div>
+  <div id="map" style="width: 100%; height: 400px; width: 100vh;" class="col-md-6 offset-md-3">
+  </div>
+  <script src="/js/map.js"></script>
+</div>  
